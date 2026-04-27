@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /> 
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ark Guide: Categories</title>
+    <link rel="stylesheet" href="https://allods.ru/static/ingame/comeback-guide-ark/assets/css/normalize.css" />
+    <link rel="stylesheet" href="https://allods.ru/static/ingame/comeback-guide-ark/assets/css/main.css" />
+    <link rel="stylesheet" href="https://allods.ru/static/ingame/comeback-guide-ark/assets/css/layout.css" />
+    <link rel="stylesheet" href="https://allods.ru/static/ingame/comeback-guide-ark/assets/css/slider.css" />
+    <link rel="stylesheet" href="https://allods.ru/static/ingame/comeback-guide-ark/assets/css/generic.css" />
+    <link rel="stylesheet" href="./guide-ui.css?v=2" />
+    <link rel="shortcut icon" href="https://allods.ru/favicon.ico" />
+    <script src="https://allods.ru/static/ingame/comeback-guide-ark/assets/js/jquery.min.js"></script>
+    <script src="https://allods.ru/static/ingame/comeback-guide-ark/assets/js/scrollbar.js"></script>
+    <script src="./guide-i18n.js" defer></script>
+
+    <style>
+      .cat {
+        position: relative;
+        cursor: pointer;
+        width: 100%;
+        height: 155px;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0px 0px 5px 0px rgb(0 0 0 / 50%);
+        transition: box-shadow 0.15s linear;
+      }
+      .cat:hover { box-shadow: 0px 0px 7px 2px rgb(0 0 0 / 75%); }
+      @media (min-width: 570px) { .cat { width: 45%; height: auto; aspect-ratio: 2.5 / 1; } }
+      .cat:hover .cat-bg { transform: scale(1.25); }
+      .cat-bg { background-size: cover; background-repeat: no-repeat; transition: transform 0.15s linear; }
+      .cat-info {
+        position: absolute;
+        bottom: 10px;
+        left: 0;
+        width: 100%;
+        padding: 0 10px;
+        pointer-events: none;
+      }
+      .cat-abs {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .cat-link { transition: background 0.15s linear; }
+      .cat:hover .cat-link { background: rgba(0, 245, 255, 0.1); }
+      .cat-title {
+        color: #fff;
+        font-size: 20px;
+        line-height: 24px;
+        word-break: break-word;
+      }
+      .cat-desc { color: rgba(255, 255, 255, 0.6); font-size: 14px; }
+      @media (min-width: 1920px) {
+        .cat-title { font-size: 50px; line-height: 60px; }
+        .cat-desc { font-size: 34px; line-height: 44px; }
+      }
+      .cat-tint {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        background: url(https://allods.ru/static/ingame/comeback-guide-ark/assets/img/black-tint.png);
+        background-size: 100% 100%;
+        width: 100%;
+        height: 80%;
+        opacity: 0.8;
+      }
+    </style>
+  </head>
+
+  <body class="guide-page">
+    <div class="general-section bg bg-plot">
+      <div class="layout-content">
+        <div class="layout-scroll">
+
+          <!-- TOP NAV -->
+          <div class="slider-btns" style="padding: 0;">
+            <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/4.html" class="slider-btn slider-btn_left"></a>
+            <div class="slider-pages">
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/index.html" class="slider-page">1</a>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/2.html" class="slider-page">2</a>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/3.html" class="slider-page">3</a>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/4.html" class="slider-page">4</a>
+            </div>
+            <div class="slider-btn slider-btn_right slider-btn_inactive"></div>
+          </div>
+
+          <p class="guide-page-intro" data-i18n="intro">Choose the topic you want to explore next.</p>
+
+          <!-- CATEGORIES -->
+          <div class="mt-16 dis-flex flex-wrap gap-16 justify-center guide-category-grid">
+
+            <!-- Story -->
+            <div class="cat">
+              <div class="cat-abs cat-bg" style="background-image:url(https://allods.ru/static/ingame/comeback-guide-ark/assets/img/cats/story.jpg)"></div>
+              <div class="cat-tint"></div>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/story.html" class="cat-abs cat-link"></a>
+              <div class="cat-info">
+                <p class="cat-title font-allods font-bold" data-i18n="storyTitle">Story</p>
+                <p class="cat-desc font-allods" data-i18n="storyDesc">Open the letter and uncover the secrets of Zagorye</p>
+              </div>
+            </div>
+
+            <!-- World secrets -->
+            <div class="cat">
+              <div class="cat-abs cat-bg" style="background-image:url(https://allods.ru/static/ingame/comeback-guide-ark/assets/img/cats/worls_secrets.jpg)"></div>
+              <div class="cat-tint"></div>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/worls_secrets.html" class="cat-abs cat-link"></a>
+              <div class="cat-info">
+                <p class="cat-title font-allods font-bold" data-i18n="worldSecretsTitle">World Secrets</p>
+                <p class="cat-desc font-allods" data-i18n="worldSecretsDesc">The most important lore of Sarnaut</p>
+              </div>
+            </div>
+
+            <!-- Guild -->
+            <div class="cat">
+              <div class="cat-abs cat-bg" style="background-image:url(https://allods.ru/static/ingame/comeback-guide-ark/assets/img/cats/guild.jpg)"></div>
+              <div class="cat-tint"></div>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/guilds.html" class="cat-abs cat-link"></a>
+              <div class="cat-info">
+                <p class="cat-title font-allods font-bold" data-i18n="guildTitle">Guild</p>
+                <p class="cat-desc font-allods" data-i18n="guildDesc">Become part of a united brotherhood</p>
+              </div>
+            </div>
+
+            <!-- Activities -->
+            <div class="cat">
+              <div class="cat-abs cat-bg" style="background-image:url(https://allods.ru/static/ingame/comeback-guide-ark/assets/img/cats/activities.jpg)"></div>
+              <div class="cat-tint"></div>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/activities.html" class="cat-abs cat-link"></a>
+              <div class="cat-info">
+                <p class="cat-title font-allods font-bold" data-i18n="activitiesTitle">Activities</p>
+                <p class="cat-desc font-allods" data-i18n="activitiesDesc">Find your adventure in the world</p>
+              </div>
+            </div>
+
+            <!-- Equipment -->
+            <div class="cat">
+              <div class="cat-abs cat-bg" style="background-image:url(https://allods.ru/static/ingame/comeback-guide-ark/assets/img/cats/equipment.jpg)"></div>
+              <div class="cat-tint"></div>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/equipment.html" class="cat-abs cat-link"></a>
+              <div class="cat-info">
+                <p class="cat-title font-allods font-bold" data-i18n="equipmentTitle">Equipment</p>
+                <p class="cat-desc font-allods" data-i18n="equipmentDesc">Build your perfect gear</p>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="cat">
+              <div class="cat-abs cat-bg" style="background-image:url(https://allods.ru/static/ingame/comeback-guide-ark/assets/img/cats/stats.jpg)"></div>
+              <div class="cat-tint"></div>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/stats.html" class="cat-abs cat-link"></a>
+              <div class="cat-info">
+                <p class="cat-title font-allods font-bold" data-i18n="statsTitle">Stats</p>
+                <p class="cat-desc font-allods" data-i18n="statsDesc">Customize your character’s power</p>
+              </div>
+            </div>
+
+            <!-- Equipment Upgrade -->
+            <div class="cat">
+              <div class="cat-abs cat-bg" style="background-image:url(https://allods.ru/static/ingame/comeback-guide-ark/assets/img/cats/equipment_improvement.jpg)"></div>
+              <div class="cat-tint"></div>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/equipment_improvement.html" class="cat-abs cat-link"></a>
+              <div class="cat-info">
+                <p class="cat-title font-allods font-bold" data-i18n="equipmentUpgradesTitle">Equipment Upgrades</p>
+                <p class="cat-desc font-allods" data-i18n="equipmentUpgradesDesc">Stronger gear makes you stronger</p>
+              </div>
+            </div>
+
+            <!-- Dragon Form -->
+            <div class="cat">
+              <div class="cat-abs cat-bg" style="background-image:url(https://allods.ru/static/ingame/comeback-guide-ark/assets/img/cats/dragon_form.jpg)"></div>
+              <div class="cat-tint"></div>
+              <a href="https://allods.ru/static/ingame/comeback-guide17/equip/dragon_form.html" class="cat-abs cat-link"></a>
+              <div class="cat-info">
+                <p class="cat-title font-allods font-bold" data-i18n="dragonFormTitle">Dragon Form</p>
+                <p class="cat-desc font-allods" data-i18n="dragonFormDesc">The power of other worlds in your hands</p>
+              </div>
+            </div>
+
+            <!-- Map -->
+            <div class="cat">
+              <div class="cat-abs cat-bg" style="background-image:url(https://allods.ru/static/ingame/comeback-guide-ark/assets/img/cats/map.jpg)"></div>
+              <div class="cat-tint"></div>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/map.html" class="cat-abs cat-link"></a>
+              <div class="cat-info">
+                <p class="cat-title font-allods font-bold" data-i18n="mapTitle">Map</p>
+                <p class="cat-desc font-allods" data-i18n="mapDesc">Navigate Sarnaut with ease</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- BOTTOM NAV -->
+          <div class="slider-btns mt-16" style="padding-bottom: 16px;">
+            <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/4.html" class="slider-btn slider-btn_left"></a>
+            <div class="slider-pages">
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/index.html" class="slider-page">1</a>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/2.html" class="slider-page">2</a>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/3.html" class="slider-page">3</a>
+              <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/4.html" class="slider-page">4</a>
+            </div>
+            <div class="slider-btn slider-btn_right slider-btn_inactive"></div>
+          </div>
+
+        </div>
+
+        <div class="scrollbar"><div class="scrollbar-thumb"></div></div>
+      </div>
+
+      <div class="scrollbar"><div class="scrollbar-thumb"></div></div>
+    </div>
+  </body>
+</html>

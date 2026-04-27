@@ -1,0 +1,241 @@
+:root {
+  --guide-panel-bg: rgba(8, 13, 22, 0.7);
+  --guide-panel-border: rgba(233, 210, 160, 0.26);
+  --guide-panel-accent: rgba(244, 219, 163, 0.9);
+  --guide-panel-shadow: 0 20px 42px rgba(0, 0, 0, 0.26);
+  --guide-toolbar-bg: rgba(8, 13, 22, 0.8);
+  --guide-toolbar-border: rgba(233, 210, 160, 0.24);
+}
+
+.guide-page .layout-content {
+  padding-top: clamp(18px, 2vw, 30px);
+}
+
+.guide-page .layout-scroll {
+  padding-inline: clamp(14px, 2vw, 28px);
+}
+
+.guide-page .guide-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  display: flex;
+  justify-content: flex-end;
+  width: min(1120px, 100%);
+  margin: 0 auto 16px;
+}
+
+.guide-page .guide-toolbar__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--guide-toolbar-border);
+  border-radius: 999px;
+  background: var(--guide-toolbar-bg);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(8px);
+}
+
+.guide-page .guide-toolbar__label {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding-inline: 6px 2px;
+}
+
+.guide-page .guide-lang-btn {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.86);
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  min-width: 44px;
+  padding: 10px 14px;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.guide-page .guide-lang-btn:hover,
+.guide-page .guide-lang-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.guide-page .guide-lang-btn.is-active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.08) 100%),
+    rgba(244, 219, 163, 0.18);
+  border-color: rgba(244, 219, 163, 0.5);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.guide-page .guide-page-intro,
+.guide-page .layout-scroll > p,
+.guide-page .layout-scroll > .img-text-flex,
+.guide-page .layout-scroll > .slider-btns,
+.guide-page .layout-scroll > .layout-button,
+.guide-page .layout-scroll > .text-center,
+.guide-page .layout-scroll > img {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+}
+
+.guide-page .guide-page-intro,
+.guide-page .layout-scroll > p,
+.guide-page .layout-scroll > .img-text-flex {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(16px, 2vw, 22px) clamp(18px, 2.2vw, 26px);
+  border: 1px solid var(--guide-panel-border);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(15, 21, 31, 0.82) 0%, var(--guide-panel-bg) 100%);
+  box-shadow: var(--guide-panel-shadow);
+}
+
+.guide-page .layout-scroll > p + p,
+.guide-page .layout-scroll > p + .img-text-flex,
+.guide-page .layout-scroll > .img-text-flex + p,
+.guide-page .layout-scroll > .img-text-flex + .img-text-flex,
+.guide-page .layout-scroll > .text-center + p,
+.guide-page .layout-scroll > .text-center + .img-text-flex,
+.guide-page .layout-scroll > img + p,
+.guide-page .layout-scroll > img + .img-text-flex {
+  margin-top: clamp(22px, 2.6vw, 36px) !important;
+}
+
+.guide-page .guide-page-intro::before,
+.guide-page .layout-scroll > p::before,
+.guide-page .layout-scroll > .img-text-flex::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, var(--guide-panel-accent) 58%, rgba(244, 219, 163, 0.1) 100%);
+}
+
+.guide-page .layout-scroll > p.font-32 {
+  text-align: center;
+  padding-block: clamp(22px, 3vw, 34px);
+  border-radius: 24px;
+}
+
+.guide-page .layout-scroll > p.font-32::before {
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--guide-panel-accent) 50%, transparent 100%);
+}
+
+.guide-page .guide-page-intro,
+.guide-page .layout-scroll > p,
+.guide-page .layout-scroll > .img-text-flex p,
+.guide-page .layout-scroll > .img-text-flex li,
+.guide-page .layout-scroll > .img-text-flex div {
+  line-height: 1.74;
+  text-wrap: pretty;
+}
+
+.guide-page .layout-scroll > .img-text-flex {
+  gap: clamp(18px, 2vw, 28px);
+  align-items: flex-start;
+}
+
+.guide-page .layout-scroll > .text-center,
+.guide-page .layout-scroll > img {
+  margin-bottom: clamp(14px, 1.6vw, 22px);
+}
+
+.guide-page .layout-scroll > .img-text-flex ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.guide-page .layout-scroll > .img-text-flex li + li {
+  margin-top: 10px;
+}
+
+.guide-page .layout-scroll > .slider-btns {
+  margin-top: 8px;
+  margin-bottom: 14px;
+}
+
+.guide-page .layout-scroll > .layout-button {
+  margin-top: 0;
+}
+
+.guide-page .guide-category-grid {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  align-items: stretch;
+}
+
+.guide-page .guide-category-grid .cat {
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+}
+
+.guide-page .guide-category-grid .cat-info {
+  bottom: 14px;
+  padding-inline: 14px;
+}
+
+.guide-page .guide-category-grid .cat-title {
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+.guide-page .guide-category-grid .cat-desc {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.guide-page .img-icon.covered:nth-of-type(1) {
+  object-position: -5px;
+}
+
+.guide-page .img-icon.covered:nth-of-type(2) {
+  object-position: -60px;
+}
+
+.guide-page .img-icon.covered:nth-of-type(3) {
+  object-position: -117px;
+}
+
+.guide-page .img-icon.covered:nth-of-type(4) {
+  object-position: -173px;
+}
+
+@media (max-width: 767px) {
+  .guide-page .guide-toolbar {
+    justify-content: center;
+  }
+
+  .guide-page .guide-toolbar__inner {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 1920px) {
+  .guide-page .img-icon.covered:nth-of-type(1) {
+    object-position: -10px;
+  }
+
+  .guide-page .img-icon.covered:nth-of-type(2) {
+    object-position: -110px;
+  }
+
+  .guide-page .img-icon.covered:nth-of-type(3) {
+    object-position: -206px;
+  }
+
+  .guide-page .img-icon.covered:nth-of-type(4) {
+    object-position: -303px;
+  }
+}
