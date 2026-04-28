@@ -1,7 +1,28 @@
 (function () {
   const SUPPORTED_LANGUAGES = ["en", "fr", "de", "tr"];
   const STORAGE_KEY = "allods-guide-language";
-  const GUIDE_PAGES = new Set(["index.html", "2.html", "3.html", "4.html", "categories.html"]);
+  const GUIDE_PAGES = new Set([
+    "index.html",
+    "2.html",
+    "3.html",
+    "4.html",
+    "categories.html",
+    "story.html",
+    "worls_secrets.html",
+    "guilds.html",
+    "activities.html",
+    "equipment.html",
+    "stats.html",
+    "equipment_improvement.html",
+    "dragon_form.html",
+    "seasons_layers.html",
+    "classes.html",
+    "aspects.html",
+    "dragon_tears.html",
+    "class_change.html",
+    "map.html",
+    "library.html",
+  ]);
   const LANGUAGE_LABELS = {
     en: "Language",
     fr: "Langue",
@@ -11,27 +32,27 @@
 
   const ICONS = {
     magicBall:
-      '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/magic_ball.png" class="img-icon" draggable="false" />',
-    map: '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/map.png" class="img-icon" draggable="false" />',
+      '<img src="./assets/img/slides/magic_ball.png" class="img-icon" draggable="false" />',
+    map: '<img src="./assets/img/slides/map.png" class="img-icon" draggable="false" />',
     magicScroll:
-      '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/magic_scroll.png" class="img-icon" draggable="false" />',
+      '<img src="./assets/img/slides/magic_scroll.png" class="img-icon" draggable="false" />',
     backpack:
-      '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/backpack.png" class="img-icon" draggable="false" />',
+      '<img src="./assets/img/slides/backpack.png" class="img-icon" draggable="false" />',
     backpackTab:
-      '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/backpack_tabs.png" class="img-icon obj-cover covered" draggable="false" />',
+      '<img src="./assets/img/slides/backpack_tabs.png" class="img-icon obj-cover covered" draggable="false" />',
     career:
-      '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/career.png" class="img-icon" draggable="false" />',
+      '<img src="./assets/img/slides/career.png" class="img-icon" draggable="false" />',
     mentor:
-      '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/mentor.png" class="img-icon" draggable="false" />',
+      '<img src="./assets/img/slides/mentor.png" class="img-icon" draggable="false" />',
     talentBook:
-      '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/talent_book.png" class="img-icon" draggable="false" />',
+      '<img src="./assets/img/slides/talent_book.png" class="img-icon" draggable="false" />',
     skills:
-      '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/skills.png" class="img-icon" draggable="false" />',
+      '<img src="./assets/img/slides/skills.png" class="img-icon" draggable="false" />',
     patronGifts:
-      '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/patron_gifts.png" class="img-icon" draggable="false" />',
+      '<img src="./assets/img/slides/patron_gifts.png" class="img-icon" draggable="false" />',
     myrrhMerchants:
-      '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/myrr_merchants.png" class="img-icon" draggable="false" />',
-    pin: '<img src="https://allods.ru/static/ingame/comeback-guide-ark/assets/img/slides/pin.png" class="img-icon" draggable="false" />',
+      '<img src="./assets/img/slides/myrr_merchants.png" class="img-icon" draggable="false" />',
+    pin: '<img src="./assets/img/slides/pin.png" class="img-icon" draggable="false" />',
   };
 
   const COMMON_TRANSLATIONS = {
@@ -55,9 +76,9 @@
         tr: "Gezgin, “Allods Online” dünyasına hoş geldin!",
       },
       intro1: {
-        fr: `En utilisant l’Arche miraculeuse, vous vous êtes retrouvé à un pas des activités de niveau maximum. Vous êtes peut-être arrivé ici par une autre voie, mais auparavant de nombreuses zones et quêtes ont déjà été accomplies, et vous vous tenez maintenant devant le dernier obstacle : l’allod Kvator et son intrigue. Sur les ruines de Kvator, une grande lutte pour le pouvoir se déroule. La reine Svetlana Valirskaya revient pour reprendre son trône perdu. La Kanie est emportée par une vague de changements : les anciennes alliances s’effondrent et de nouvelles naissent des cendres. Vous pouvez en apprendre davantage dans cet <a href="https://allods.ru/static/ingame/comeback-guide17/update/index.html">article</a>. Pour savoir comment vous rendre à Kadagan, lisez <a href="https://allods.ru/static/ingame/comeback-guide-ark/pages/story.html">ici</a>.`,
-        de: `Durch die Wunderbare Arche bist du nur noch einen Schritt von Aktivitäten auf Maximalstufe entfernt. Vielleicht bist du auf einem anderen Weg hierher gelangt, doch zuvor wurden viele Gebiete und Quests bereits abgeschlossen, und nun stehst du vor dem letzten Hindernis — dem Allod Kvator und seiner Handlung. In den Ruinen von Kvator entfaltet sich ein großer Kampf um die Macht. Königin Svetlana Valirskaya kehrt zurück, um ihren verlorenen Thron zurückzuerobern. Kania wird von einer Welle des Wandels erfasst, alte Bündnisse zerbrechen und neue steigen aus der Asche auf. Mehr dazu erfährst du in diesem <a href="https://allods.ru/static/ingame/comeback-guide17/update/index.html">Artikel</a>. Um herauszufinden, wie du nach Kadagan gelangst, lies <a href="https://allods.ru/static/ingame/comeback-guide-ark/pages/story.html">hier</a>.`,
-        tr: `Mucizevi Ark’ı kullanarak kendini maksimum seviye etkinliklerine yalnızca bir adım uzaklıkta buldun. Buraya başka bir yoldan ulaşmış olabilirsin, ancak bundan önce birçok bölge ve görev tamamlandı ve şimdi önünde son engel duruyor: Kvator allodu ve onun hikâyesi. Kvator’un kalıntıları üzerinde iktidar için büyük bir mücadele yaşanıyor. Kraliçe Svetlana Valirskaya kaybettiği tahtını geri almak için dönüyor. Kania bir değişim dalgasıyla sarsılıyor; eski ittifaklar çöküyor ve küllerin arasından yenileri doğuyor. Bunun hakkında daha fazlasını bu <a href="https://allods.ru/static/ingame/comeback-guide17/update/index.html">makalede</a> öğrenebilirsin. Kadagan’a nasıl gideceğini öğrenmek için <a href="https://allods.ru/static/ingame/comeback-guide-ark/pages/story.html">burayı</a> oku.`,
+        fr: `En utilisant l’Arche miraculeuse, vous vous êtes retrouvé à un pas des activités de niveau maximum. Vous êtes peut-être arrivé ici par une autre voie, mais auparavant de nombreuses zones et quêtes ont déjà été accomplies, et vous vous tenez maintenant devant le dernier obstacle : l’allod Kvator et son intrigue. Sur les ruines de Kvator, une grande lutte pour le pouvoir se déroule. La reine Svetlana Valirskaya revient pour reprendre son trône perdu. La Kanie est emportée par une vague de changements : les anciennes alliances s’effondrent et de nouvelles naissent des cendres. Vous pouvez en apprendre davantage dans cet <a href="https://allods.ru/static/ingame/comeback-guide17/update/index.html">article</a>. Pour savoir comment vous rendre à Kadagan, lisez <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/story.html">ici</a>.`,
+        de: `Durch die Wunderbare Arche bist du nur noch einen Schritt von Aktivitäten auf Maximalstufe entfernt. Vielleicht bist du auf einem anderen Weg hierher gelangt, doch zuvor wurden viele Gebiete und Quests bereits abgeschlossen, und nun stehst du vor dem letzten Hindernis — dem Allod Kvator und seiner Handlung. In den Ruinen von Kvator entfaltet sich ein großer Kampf um die Macht. Königin Svetlana Valirskaya kehrt zurück, um ihren verlorenen Thron zurückzuerobern. Kania wird von einer Welle des Wandels erfasst, alte Bündnisse zerbrechen und neue steigen aus der Asche auf. Mehr dazu erfährst du in diesem <a href="https://allods.ru/static/ingame/comeback-guide17/update/index.html">Artikel</a>. Um herauszufinden, wie du nach Kadagan gelangst, lies <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/story.html">hier</a>.`,
+        tr: `Mucizevi Ark’ı kullanarak kendini maksimum seviye etkinliklerine yalnızca bir adım uzaklıkta buldun. Buraya başka bir yoldan ulaşmış olabilirsin, ancak bundan önce birçok bölge ve görev tamamlandı ve şimdi önünde son engel duruyor: Kvator allodu ve onun hikâyesi. Kvator’un kalıntıları üzerinde iktidar için büyük bir mücadele yaşanıyor. Kraliçe Svetlana Valirskaya kaybettiği tahtını geri almak için dönüyor. Kania bir değişim dalgasıyla sarsılıyor; eski ittifaklar çöküyor ve küllerin arasından yenileri doğuyor. Bunun hakkında daha fazlasını bu <a href="https://allods.ru/static/ingame/comeback-guide17/update/index.html">makalede</a> öğrenebilirsin. Kadagan’a nasıl gideceğini öğrenmek için <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/story.html">burayı</a> oku.`,
       },
       intro2: {
         fr: `Une pelote magique vous aidera à vous déplacer entre les lieux ${ICONS.magicBall}. Ouvrez la carte ${ICONS.map} <span class="color-lyellow"> (raccourci&nbsp;: <b>M</b>)</span>, sélectionnez l’objet souhaité dans n’importe quel lieu, double-cliquez dessus avec le <b>LMB</b>, et votre monture vous y conduira.`,
@@ -386,6 +407,66 @@
         fr: "Naviguez dans Sarnaut en toute simplicité",
         de: "Navigiere mühelos durch Sarnaut",
         tr: "Sarnaut’ta kolayca yolunu bul",
+      },
+      seasonsLayersTitle: {
+        fr: "Saisons et couches",
+        de: "Saisons und Schichten",
+        tr: "Sezonlar ve katmanlar",
+      },
+      seasonsLayersDesc: {
+        fr: "Découvrez ce qui se cache dans les couches astrales",
+        de: "Erfahre, was sich in den Astralschichten verbirgt",
+        tr: "Astral katmanlarda nelerin gizlendiğini öğren",
+      },
+      classesTitle: {
+        fr: "Classes",
+        de: "Klassen",
+        tr: "Sınıflar",
+      },
+      classesDesc: {
+        fr: "Choisissez la classe qui vous correspond",
+        de: "Wähle die Klasse, die zu dir passt",
+        tr: "Sana en uygun sınıfı seç",
+      },
+      aspectsTitle: {
+        fr: "Aspects",
+        de: "Aspekte",
+        tr: "Aspektler",
+      },
+      aspectsDesc: {
+        fr: "Définissez votre rôle au combat",
+        de: "Bestimme deine Rolle im Kampf",
+        tr: "Savaştaki rolünü belirle",
+      },
+      dragonTearsTitle: {
+        fr: "Larmes de dragon",
+        de: "Drachentränen",
+        tr: "Ejderha gözyaşları",
+      },
+      dragonTearsDesc: {
+        fr: "Détails sur les aptitudes spéciales",
+        de: "Details zu besonderen Fähigkeiten",
+        tr: "Özel yetenekler hakkında ayrıntılar",
+      },
+      classChangeTitle: {
+        fr: "Changement de classe",
+        de: "Klassenwechsel",
+        tr: "Sınıf değişimi",
+      },
+      classChangeDesc: {
+        fr: "Ouvrez de nouvelles voies à votre personnage",
+        de: "Eröffne deinem Charakter neue Wege",
+        tr: "Karakterin için yeni yollar aç",
+      },
+      libraryTitle: {
+        fr: "Bibliothèque",
+        de: "Bibliothek",
+        tr: "Kütüphane",
+      },
+      libraryDesc: {
+        fr: "Découvrez davantage le monde de Sarnaut",
+        de: "Lerne die Welt von Sarnaut besser kennen",
+        tr: "Sarnaut dünyasını daha yakından tanı",
       },
     },
   };

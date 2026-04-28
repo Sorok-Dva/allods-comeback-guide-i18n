@@ -1,0 +1,68 @@
+.collapsible {
+  width: 100%;
+  max-width: 1000px;
+  margin: 20px 0;
+  min-height: 110px;
+}
+
+.collapsible-border {
+  position: relative;
+  border: 1px solid orange;
+  border-radius: 12px;
+  background: rgba(255, 200, 150, 0.15);
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+  opacity: 0.65;
+}
+
+.collapsible:hover .collapsible-border { opacity: 0.85; }
+
+.collapsible:hover .collapsible-border .collapsible-content { max-height: 100px; }
+
+.collapsible.open .collapsible-border { cursor: auto; opacity: 1; }
+
+.collapsible-onbord {
+  position: absolute;
+  width: fit-content;
+  background: rgba(255, 200, 150, 0.95);
+  font-weight: bold;
+  color: #000;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid orange;
+  z-index: 2;
+}
+
+.collapsible-title {
+  top: -11px;
+  left: 14px;
+  right: 14px;
+  padding: 0 12px;
+  font-size: 16px;
+}
+
+.collapsible-content {
+  max-height: 80px;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+  padding: 14px 7px;
+}
+
+.collapsible-inner { position: relative; }
+
+.collapsible-button {
+  bottom: -11px;
+  right: 14px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.collapsible-button.expand { bottom: -0.8em; right: 1em; }
+
+.collapsible-button.collapse {
+  position: static;
+  float: right;
+  margin-top: 1em;
+}
+
+.collapsible.open .collapsible-content { transition: max-height 0.5s ease; max-height: 10000px; }

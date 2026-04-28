@@ -1,0 +1,16 @@
+html { font-family: sans-serif; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+a { background-color: transparent; }
+a:active, a:hover { outline: 0; }
+b { font-weight: bold; }
+h1 { font-size: 2em; margin: 0.67em 0; }
+small { font-size: 80%; }
+sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+sup { top: -0.5em; }
+sub { bottom: -0.25em; }
+img { border: 0; }
+hr { box-sizing: content-box; height: 0; }
+pre { overflow: auto; }
+legend { border: 0; padding: 0; }
+table { border-collapse: collapse; border-spacing: 0; }
+td, th { padding: 0; }

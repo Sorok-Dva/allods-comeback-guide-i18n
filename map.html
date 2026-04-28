@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Ковчег-гайд: Карта</title>
+<link href="./assets/css/normalize.css?v=2" rel="stylesheet" type="text/css"/>
+<link href="./assets/css/main.css?v=2" rel="stylesheet" type="text/css"/>
+<link href="./assets/css/layout.css?v=2" rel="stylesheet" type="text/css"/>
+<link href="./assets/css/collapsible.css?v=2" rel="stylesheet" type="text/css"/>
+<link href="./assets/css/generic.css?v=2" rel="stylesheet" type="text/css"/>
+<link href="./assets/favicon.ico" rel="shortcut icon" type="media/image/x-icon"/>
+<script src="./assets/js/jquery.min.js" type="text/javascript"></script>
+<script src="./assets/js/scrollbar.js" type="text/javascript"></script>
+<script src="./assets/js/collapsible.js" type="text/javascript"></script>
+
+<style>
+      .layout-buttons {
+        display: flex;
+        position: relative;
+        z-index: 1;
+        margin: 16px auto;
+        max-width: 762px;
+      }
+      @media (max-width: 480px) {
+        .layout-buttons {
+          flex-direction: column;
+          -webkit-flex-direction: column;
+        }
+      }
+      @media (max-width: 480px) {
+        .layout-buttons button {
+          width: 100%;
+        }
+      }
+      .layout-button.active {
+        color: white;
+        background: #ffffff40;
+        border-color: white;
+      }
+      .layout-button.active {
+        animation: layoutbuttonActivefirstapperance 1s linear 0s 1 normal forwards;
+      }
+      .layout-button.active.no_anim {
+        animation: none;
+      }
+      @keyframes layoutbuttonActivefirstapperance {
+        0%,
+        20%,
+        60% {
+          color: white;
+          background: #ffffff40;
+          border: 2px solid white;
+        }
+        40%,
+        80% {
+          color: #3aff5f;
+          background: #42ff6457;
+          border-color: #3aff5f;
+        }
+        100% {
+          color: white;
+          background: #ffffff40;
+          border: 2px solid white;
+        }
+      }
+    </style>
+<script>
+      $(document).ready(function () {
+        $(".layout-buttons button").on("click", function () {
+          var $btn = $(this);
+          var newSrc = "./assets/img/pages/map/" + $btn.data("map");
+          var newTitle = $btn.text();
+          $("#city-map").attr("src", newSrc);
+          $("#map-title").text(newTitle);
+          if (!$btn.hasClass("no_anim")) {
+            $btn.addClass("no_anim");
+          }
+          $(".layout-buttons button").removeClass("active");
+          $btn.addClass("active");
+        });
+      });
+    </script>
+<link href="./guide-ui.css?v=4" rel="stylesheet" type="text/css"/><script defer="True" src="./guide-i18n-ru.js" type="text/javascript"></script></head>
+<body class="guide-page" style="font-family: Allods, sans-serif !important;">
+<div class="general-section bg bg-activity">
+
+<div class="layout-content">
+<div class="layout-scroll dis-flex flex-column">
+<h2 class="color-beige text-center" data-i18n="map_01" id="map-title">Карта Новограда</h2>
+<div class="layout-buttons">
+<button class="layout-button active" data-i18n="map_02" data-map="01.png">Карта Новограда</button>
+<button class="layout-button" data-i18n="map_03" data-map="02.png">Карта Незебграда</button>
+</div>
+<img class="dis-block img-fill mx-auto" id="city-map" src="./assets/img/pages/map/01.png" style="width: clamp(750px, 100%, 1900px)"/>
+
+<a class="layout-button slider-cats no_anim" data-i18n="allCategories" draggable="false" href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/categories.html">Все категории</a></div>
+<div class="scrollbar">
+<div class="scrollbar-thumb"></div>
+</div>
+</div>
+<div class="scrollbar">
+<div class="scrollbar-thumb"></div>
+</div>
+</div>
+</body>
+</html>

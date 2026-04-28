@@ -7,6 +7,25 @@
   --guide-toolbar-border: rgba(233, 210, 160, 0.24);
 }
 
+@font-face {
+  font-family: "Allods";
+  src: url("./assets/Allods.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+.font-allods {
+  font-family: Allods, sans-serif;
+}
+
+body.guide-page {
+  font-family: Allods, sans-serif !important;
+}
+
+body.guide-page * {
+  font-family: inherit !important;
+}
+
 .guide-page .layout-content {
   padding-top: clamp(18px, 2vw, 30px);
 }
@@ -79,6 +98,11 @@
 
 .guide-page .guide-page-intro,
 .guide-page .layout-scroll > p,
+.guide-page .layout-scroll > h2,
+.guide-page .layout-scroll > h3,
+.guide-page .layout-scroll > .text-title,
+.guide-page .layout-scroll > .px-10,
+.guide-page .layout-scroll > .layout-buttons,
 .guide-page .layout-scroll > .img-text-flex,
 .guide-page .layout-scroll > .slider-btns,
 .guide-page .layout-scroll > .layout-button,
@@ -90,6 +114,8 @@
 
 .guide-page .guide-page-intro,
 .guide-page .layout-scroll > p,
+.guide-page .layout-scroll > .px-10 > p,
+.guide-page .layout-scroll > .px-10 > .img-text-flex,
 .guide-page .layout-scroll > .img-text-flex {
   position: relative;
   overflow: hidden;
@@ -98,6 +124,42 @@
   border-radius: 20px;
   background: linear-gradient(180deg, rgba(15, 21, 31, 0.82) 0%, var(--guide-panel-bg) 100%);
   box-shadow: var(--guide-panel-shadow);
+}
+
+.guide-page .layout-scroll > h2 {
+  margin-bottom: clamp(18px, 2vw, 28px);
+  text-align: center;
+  font-size: clamp(28px, 3vw, 46px);
+  line-height: 1.15;
+}
+
+.guide-page .layout-scroll > h3,
+.guide-page .layout-scroll > .text-title {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.guide-page .layout-scroll > .px-10 {
+  padding: 0;
+}
+
+.guide-page .layout-scroll > .px-10 > p,
+.guide-page .layout-scroll > .px-10 > .img-text-flex,
+.guide-page .layout-scroll > .px-10 > img {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.guide-page .layout-scroll > .px-10 > p + p,
+.guide-page .layout-scroll > .px-10 > p + .img-text-flex,
+.guide-page .layout-scroll > .px-10 > .img-text-flex + p,
+.guide-page .layout-scroll > .px-10 > img + p,
+.guide-page .layout-scroll > .px-10 > p + img,
+.guide-page .layout-scroll > .layout-buttons + img,
+.guide-page .layout-scroll > h2 + .layout-buttons {
+  margin-top: clamp(18px, 2vw, 28px) !important;
 }
 
 .guide-page .layout-scroll > p + p,
@@ -113,6 +175,8 @@
 
 .guide-page .guide-page-intro::before,
 .guide-page .layout-scroll > p::before,
+.guide-page .layout-scroll > .px-10 > p::before,
+.guide-page .layout-scroll > .px-10 > .img-text-flex::before,
 .guide-page .layout-scroll > .img-text-flex::before {
   content: "";
   position: absolute;
@@ -136,7 +200,9 @@
 
 .guide-page .guide-page-intro,
 .guide-page .layout-scroll > p,
+.guide-page .layout-scroll > .px-10 > p,
 .guide-page .layout-scroll > .img-text-flex p,
+.guide-page .layout-scroll > .px-10 > .img-text-flex p,
 .guide-page .layout-scroll > .img-text-flex li,
 .guide-page .layout-scroll > .img-text-flex div {
   line-height: 1.74;
@@ -148,9 +214,26 @@
   align-items: flex-start;
 }
 
+.guide-page .layout-scroll > .px-10 > .img-text-flex {
+  gap: clamp(18px, 2vw, 28px);
+  align-items: flex-start;
+}
+
 .guide-page .layout-scroll > .text-center,
 .guide-page .layout-scroll > img {
   margin-bottom: clamp(14px, 1.6vw, 22px);
+}
+
+.guide-page .layout-scroll > .layout-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.guide-page .layout-scroll > .layout-buttons .layout-button,
+.guide-page .layout-scroll > .layout-buttons button.layout-button {
+  margin: 0;
 }
 
 .guide-page .layout-scroll > .img-text-flex ul {
@@ -192,6 +275,49 @@
 
 .guide-page .guide-category-grid .cat-desc {
   color: rgba(255, 255, 255, 0.74);
+}
+
+.guide-page .layout-scroll > .guide-class-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: clamp(14px, 1.8vw, 20px);
+  width: min(1120px, 100%);
+  margin: clamp(18px, 2vw, 28px) auto 0;
+}
+
+.guide-page .guide-class-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 98px;
+  padding: 16px 18px;
+  border: 1px solid var(--guide-panel-border);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(15, 21, 31, 0.82) 0%, var(--guide-panel-bg) 100%);
+  box-shadow: var(--guide-panel-shadow);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.guide-page .guide-class-card:hover,
+.guide-page .guide-class-card:focus-visible {
+  border-color: rgba(244, 219, 163, 0.48);
+  background: linear-gradient(180deg, rgba(19, 27, 40, 0.92) 0%, rgba(11, 17, 28, 0.84) 100%);
+  outline: none;
+  transform: translateY(-2px);
+}
+
+.guide-page .guide-class-card img {
+  width: 67px;
+  height: 67px;
+  flex: 0 0 auto;
+}
+
+.guide-page .guide-class-card span {
+  font-size: 18px;
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .guide-page .img-icon.covered:nth-of-type(1) {
