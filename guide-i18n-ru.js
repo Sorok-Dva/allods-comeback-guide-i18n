@@ -1,5 +1,5 @@
 (function () {
-  const SUPPORTED_LANGUAGES = ["ru", "fr", "de", "tr"];
+  const SUPPORTED_LANGUAGES = ["en", "fr", "de", "tr"];
   const STORAGE_KEY = "allods-guide-language";
   const GUIDE_PAGES = new Set([
     "index.html",
@@ -24,7 +24,7 @@
     "aspects.html",
   ]);
   const LANGUAGE_LABELS = {
-    ru: "Язык",
+    en: "Language",
     fr: "Langue",
     de: "Sprache",
     tr: "Dil",
@@ -772,14 +772,258 @@
     },
   };
 
+  const EN_COMMON_TRANSLATIONS = {
+    allCategories: "All Categories",
+    classesInfoHeading: "Class Information",
+    classBard: "Bard",
+    classScout: "Scout",
+    classMage: "Mage",
+    classWarrior: "Warrior",
+    classNecromancer: "Necromancer",
+    classPriest: "Priest",
+    classPaladin: "Paladin",
+    classMystic: "Mystic",
+    classEngineer: "Engineer",
+    classDemonologist: "Demonologist",
+    classPagan: "Pagan",
+  };
+
+  const EN_PAGE_TRANSLATIONS = {
+    "story.html": {
+      title: "Ark Guide: Story",
+      story_01: "Story",
+      story_02:
+        "At the beginning of your journey through the world of Sarnaut, you need to reach this season's maximum level, which is 120 this year. To do that, you must follow the new storyline on the allod Kvator, complete the quest chain, and uncover all of its secrets.",
+      story_03: `To unlock the quest chain, you need to speak to the nearest postman. They can be found in every location, and all you need to do is click the letter icon ${ICONS.mail} on the map <span class="color-lyellow">(hotkey: <b>M</b>)</span>.`,
+      story_04: 'The journey to Kvator begins with the letter "Urgent News from Kvatokh" sent by the Chancellery.',
+      story_05:
+        "This letter will grant you access to the first quest, after which you should head to your faction leader to continue.",
+    },
+    "worls_secrets.html": {
+      title: "Ark Guide: World Secrets",
+      worls_secrets_01: "World Secrets",
+      worls_secrets_02:
+        "Throughout your adventures, you can greatly influence the history of Sarnaut, uncover its Secrets, and receive valuable rewards in return: additional ruby points, skill points, and equipment pieces. To do this, you need to complete story quests and defeat powerful enemies.",
+      worls_secrets_03: `To see which quests must be completed in order to finish a Secret, open the Quest Journal ${ICONS.magicScroll} <span class="color-lyellow">(hotkey: <b>L</b>)</span>, then click the special tab ${ICONS.secret}.`,
+      worls_secrets_04:
+        "In this section of the journal, you will find both unfinished World Secrets and their clues, as well as those you have already completed and received a reward for.",
+      worls_secrets_05: `After completing quests of this kind, be sure to visit the Keeper of Secrets ${ICONS.secret}, who awaits heroes in your faction's capital: Lyubomudr Somov in Aidenus Tower and Mark Staritsyn on the second floor of the Eye of the World. To do that, simply click the required icon on the minimap.`,
+      worls_secrets_06:
+        "They will tell you how important the mystery you solved turned out to be and then reward you for your efforts.",
+    },
+    "guilds.html": {
+      title: "Ark Guide: Guilds",
+      guilds_01: "Guilds",
+      guilds_02:
+        "To reach the maximum level more easily and find friends more quickly, you can join a guild: there you will receive both valuable advice from your companions and help speeding up your experience gain, if the guild has the appropriate bonus.",
+      guilds_03:
+        "Joining a guild does not require any complicated conditions: simply contact players you know or write in world chat that you are looking for a guild invitation. You may even be invited as soon as you arrive in the capital, because guilds are always in need of new recruits.",
+      guilds_04: `After accepting the invitation, just click the guild icon ${ICONS.guild} <span class="color-lyellow">(hotkey: <b>G</b>)</span> to learn everything about the guild you have joined: its members, latest news, information, and all available bonuses:`,
+      guilds_05:
+        "And to communicate with your guildmates, you can always use the special chat tab. Just press Enter and choose the desired tab using the arrow on the left:",
+      guilds_06:
+        "<b>Do not hesitate to write in chat</b>: guildmates are always happy to help newcomers with either advice or action.",
+    },
+    "activities.html": {
+      title: "Ark Guide: Activities",
+      activities_01: "Activities",
+      activities_02:
+        "In the world of Allods Online, every player can choose their own path of progression and the activities that suit them best. We are going to introduce the main ones.",
+      activities_03: "Astral Islands",
+      activities_04: `To access these islands, use the Group Search window ${ICONS.matchMaking} <span class="color-lyellow">(hotkey: <b>Ctrl+M</b>)</span> and then the <b>Adventures</b> tab. After that, choose the role you want and click <b>Join</b>.`,
+      activities_05:
+        "On the Astral Islands of the current layer, defeating enemies will reward you with equipment of varying efficiency, resources for improving your gear and your character, gold, and many other things.",
+      activities_06: "Battles",
+      activities_07: `To join a battle or duel, use the Group Search window ${ICONS.matchMaking} <span class="color-lyellow">(hotkey: <b>Ctrl+M</b>)</span>, then open the <b>Battles</b> tab and choose the <b>Random Battle</b> option.`,
+      activities_08:
+        "There are several types of battles in the game, and players are sent to them at random. Each one pits two teams of 12 players against each other, assembled randomly from different factions and servers.",
+      activities_09:
+        'We recommend paying attention to the <b>"Chaos"</b> mode, available from Friday to Sunday, as well as the <b>"Confrontation of Chaos"</b> quest, which will grant you additional rewards.',
+      activities_10:
+        "By taking part in battles, you can obtain resources for developing your character as well as a special currency: <b>Emblems of Confrontation</b>. The merchants Lognar Toropyga in Novograd and Iasskul Sekhet in Nezebgrad sell various useful items: elixirs, mounts, equipment, Dragon Form, artifacts, and rare costumes.",
+      activities_11: "Order",
+      activities_12:
+        "Any player who has reached the maximum level can join one of the three Orders. An Order influences almost every activity in the game and allows you to obtain additional rewards for taking part in battles and adventures.<br/><br/>To join an Order, you need to complete a quest chain that begins with Cassandra, Mistress of Fates, in the Aed capital of Ammra.",
+      activities_13: `You can view your Order and all related information using the button ${ICONS.order} <span class="color-lyellow">(hotkey: <b>Ctrl+G</b>)</span>:`,
+      activities_14:
+        "The Order brings together players of all races, factions, and servers. However, members of the same Order who belong to enemy factions still remain hostile to one another and can, as before, fight in zones where player-versus-player combat is allowed. Players belonging to an Order earn prestige in various activities, and the amount of prestige obtained determines the scale and assortment of items available in the Order Warehouse.",
+      activities_15:
+        "Gifts of the Source are bonuses that increase the prestige, resources, or experience gained by the player in various game activities.",
+      activities_16:
+        "Every day, all Order members with a rank can vote for three Gifts. The higher the character's rank in the Order, the more weight their vote carries. The three Gifts that receive the most votes become active the next day and apply to all Order members without exception.",
+      activities_17: `<a href="https://allods.ru/static/ingame/comeback-guide17/activities/orders_blood_trial.html"><b>Blood Trial</b></a> is a solo activity intended for players who have reached the maximum level. It is closely tied to Orders and Prestige, because your results in the Blood Trial determine the quantity and value of the rewards available from the Order Quartermaster.`,
+      activities_18:
+        "At last, it is time to talk about the rewards you can obtain by earning prestige and taking an active part in the life of your Order.",
+      activities_19:
+        "In addition to being able to vote and receive daily bonuses, every Order member gains access to the Order Warehouse as well as special Titles and Emblems. But be careful: the goods <b>are refreshed every two weeks</b>, so do not forget to restock.",
+      activities_20:
+        "The Order Warehouse is a special stall containing useful items that members of the organization can obtain for free. You can review the available assortment and collect the items you need from the Order Quartermasters, who can be found in Ammra or in your faction's Astral Academy.",
+    },
+    "equipment.html": {
+      title: "Ark Guide: Equipment",
+      equipment_01: "Equipment",
+      equipment_02: `Every warrior worthy of the name needs a good set of armor: how else can battles be won? To obtain basic equipment, we recommend heading to the <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/activities.html"><b>Astral Islands</b></a> of the current layer. This can be done by opening the Group Search menu ${ICONS.matchMaking} <span class="color-lyellow">(hotkey: <b>Ctrl+M</b>)</span>, going to the <b>"Adventures"</b> tab, and then clicking <b>"Join"</b>. The equipment obtained on the islands can and should be improved, and we explained the available methods in the article <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/equipment_improvement.html"><b>"Equipment Improvement"</b></a>.`,
+      equipment_03: `In our game, equipment does not just make your character look more stylish: it also improves their stats. To see the bonuses provided by each piece of equipment, open the character menu ${ICONS.equipment} <span class="color-lyellow">(hotkey: <b>I</b>)</span>, where all worn armor is displayed.`,
+      equipment_04: "To view the stats of any item, simply place the cursor over it:",
+      equipment_05: `If you want to change certain stats, no problem! You can always use Defense Insignias ${ICONS.insigniaDefense} or Attack Insignias ${ICONS.insigniaAttack}, which are stored in your bag, in the <b>"Items"</b> section ${ICONS.bagThings}:`,
+      equipment_06:
+        "They can replace the defensive or offensive stats of the selected equipment piece with the next available value, shown in green in the description.",
+      equipment_07:
+        "You can experiment with stats, but keep in mind that insignias are consumed when used, so they should be used wisely.",
+      equipment_08:
+        "If you need new insignias, you can obtain them as rewards from certain game activities, such as Distortions, or buy them from merchants located in areas for high-level players, such as Evgeny Loykov in the Kingdom of Elements.",
+      equipment_09: `If you need help choosing the required stats, you can consult the <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/stats.html"><b>"Stats"</b></a> section of our little guide, or visit the <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/library.html"><b>"Library"</b></a> section, which will show you where to find detailed information on our website.`,
+    },
+    "stats.html": {
+      title: "Ark Guide: Stats",
+      stats_01: "Stats",
+      stats_02: `A character's stats define their power in the game. The better your equipment is, the higher your stat values will be, and the more stats you have, the stronger you become!<br/>You can open the stats menu from the character menu ${ICONS.equipment} <span class="color-lyellow">(hotkey: <b>I</b>)</span>.`,
+      stats_03:
+        "The <b>most important stats</b> are <b>Might</b>, the main multiplier for the damage you deal, and <b>Stamina</b>, which increases your total amount of health points. They only increase through improving equipment and leveling up your character, and it is impossible to use Attack or Defense Insignias on them.",
+      stats_04: `The other stats are divided into offensive and defensive ones, with the main ones marked by a golden star. Their total amount also increases with equipment improvement and with the use of special items, such as food or potions. The amount in each category can be changed using Attack and Defense Insignias. We explained the use of Insignias in the article about <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/equipment.html"><b>equipment</b></a>.`,
+      stats_05: `When you play in the <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/aspects.html"><b>attack aspect</b></a>, the main offensive stats are Determination, Proficiency, and Brutality, while the main defensive stats are Fortitude and Bloodlust. When using insignias, make sure that Determination is higher than Proficiency and Brutality, and that Fortitude is higher than Bloodlust.`,
+      stats_06: `The game also includes secondary stats such as Dominance, Luck, Vitality, Caution, and others. They are used to increase the effectiveness of your class in the attack aspect or when choosing other aspects such as Defense, Healing, or Support. Experimenting with these stats can be very useful, but it can also reduce your combat effectiveness. For more advanced results, you can consult the Guides section in the <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/library.html"><b>library</b></a>.`,
+    },
+    "equipment_improvement.html": {
+      title: "Ark Guide: Equipment Improvement",
+      equipment_improvement_01: "Equipment Improvement",
+      equipment_improvement_02:
+        "Current and relevant equipment is an essential matter for every active player, because the better the equipment, the greater your character's power in the game.",
+      equipment_improvement_03:
+        "Basic equipment can be obtained on the Astral Islands of the current layer, bought at the auction house, or acquired from other players. Each piece of equipment can have its efficiency, quality, and level increased.",
+      equipment_improvement_04:
+        "Attention: improving equipment obtained on Kvator and from Naia Vikhrevaya is limited. To obtain equipment that can be improved up to maximum values, we recommend using the methods mentioned above.",
+      equipment_improvement_05:
+        "At the beginning, you will receive equipment of Fair quality. To improve your equipment, you need to go to the Anvil in the faction capitals or to the Astral Academy.",
+      equipment_improvement_06:
+        "To improve equipment, there are recipes that require various components, which can be obtained in the activities of our game.",
+      equipment_improvement_07:
+        "By placing the cursor over each resource, you will be able to see where it can be obtained.",
+      equipment_improvement_08:
+        "Item efficiency is improved by using Hero's Insignias on the equipment piece. Maximum efficiency can reach 115%, and both offensive and defensive efficiency increase at the same time. Hero's Insignias are created using a special recipe at the Artifact Anvil, and the main resource required is the Hero's Insignia Sign. The image below shows where this resource can be obtained.",
+      equipment_improvement_09:
+        "The quality of an equipment piece is improved with an Enchantment Scroll. It is possible to gradually upgrade an item from Fair quality to Remarkable, Rare, and then Legendary.",
+      equipment_improvement_10: `If you need help refining your equipment, you can visit the <a href="https://launcher-update.allods-developers.eu/static/comeback-guide-ark/pages/library.html"><b>"Library"</b></a> section, which will show you where to find detailed information on our website.`,
+    },
+    "seasons_layers.html": {
+      title: "Ark Guide: Seasons and Layers",
+      seasons_layers_01: "Seasons and Layers",
+      seasons_layers_02:
+        "In Allods Online, there is one major main season as well as mini-seasons, also called Astral layers.",
+      seasons_layers_03:
+        "The game has five mini-seasons: Emerald, Azure, Crimson, Amber, and Lost. They each last an average of 10 weeks, except for Lost, which lasts 11 weeks.",
+      seasons_layers_04: `To find out which layer is currently active, open the Group Search menu ${ICONS.matchMaking} <span class="color-lyellow">(hotkey: <b>Ctrl+M</b>)</span> and go to the <b>"Adventures"</b> tab. You can also learn about the change of mini-season through the news.`,
+      seasons_layers_05:
+        "Some components needed for improving equipment are available only in the current Astral layer and will no longer be usable afterward. So pay close attention to what you intend to buy at the auction house. The equipment pieces themselves remain with you forever; you simply need to use a Reinforcement Scroll when moving from one layer to the next.",
+      seasons_layers_06:
+        "<b>The main season lasts 52 weeks</b>, and when a major expansion is installed, <b>part of the character's values</b> <b>is reset</b>, which we <b>always announce in advance</b>.",
+    },
+    "dragon_tears.html": {
+      title: "Ark Guide: Dragon Tears",
+      dragon_tears_01: "Dragon Tears",
+      dragon_tears_02:
+        'Each class has two unique abilities that become available at level 52. To be activated, they do not use the class resource, but the item "Dragon Tears". These skills are very useful and can become one of the decisive factors in a fight when used correctly.',
+      dragon_tears_03:
+        "By placing the cursor over the relevant ability, you will see at the end of its description the information showing that the damage or duration increases when higher-quality tears are used.",
+      dragon_tears_04: `At the beginning of the game, you will only have access to consumable tears of the initial rank, namely Muddy Dragon Tears ${ICONS.dragonTearMuddy}, sold by Mila Meshcherskaya in Novograd and Yulia Dobrynina in Nezebgrad.`,
+      dragon_tears_05: `Once you reach Trusted reputation with the <b>Order of the Tear</b>, consumable Clear Dragon Tears ${ICONS.dragonTearClear} will become available for sale. And if you accept the quest "What Do Dragons Cry For?" and then complete its daily follow-up quests, you will eventually be able to obtain a Frozen Dragon Tear ${ICONS.dragonTearFrozen}, which will not be consumed when used. By completing the daily quests, you will also receive consumable Pure Dragon Tears ${ICONS.dragonTearPure}.`,
+      dragon_tears_06: `If you have any amount of Dragon Tears in your bag ${ICONS.backpack} <span class="color-lyellow">(hotkey: <b>B</b>)</span>, you need to equip them on your character in order to activate the corresponding abilities. Just click the tear icon with <b>RMB</b>, and it will be equipped immediately!`,
+      dragon_tears_07:
+        "There are also Dragon Tears of higher quality in the game, and while playing you will discover where to obtain them.",
+    },
+    "class_change.html": {
+      title: "Ark Guide: Class Change",
+      class_change_01: "Class Change",
+      class_change_02:
+        "If at some point you realize that the chosen class does not suit you, that is not a problem! To solve this issue, you can use Soul Particles.",
+      class_change_03: `Particles are special fragments that allow you, if you wish, to change the character's class. A character can store up to four of them, and you can see how many you have by opening the character menu ${ICONS.equipment} <span class="color-lyellow">(hotkey: <b>I</b>)</span>, then choosing the <b>"Valuables"</b> tab and the <b>"Class Change"</b> section:`,
+      class_change_04: `Particles are granted automatically every Thursday. Additional Particles can also be obtained by completing the daily quests "Not a Day Without a Gift!", available in a separate menu ${ICONS.loginLottery} <span class="color-lyellow">(hotkey: <b>Alt+L</b>)</span>: one Particle for seven completed quests.`,
+      class_change_05: `If you have enough Particles, open the Career menu ${ICONS.career} <span class="color-lyellow"> (hotkey: <b>N</b>)</span> and click the small button at the bottom:`,
+      class_change_06:
+        "A menu listing the available classes will then appear, and you can choose the one that suits you best! After the class change, one Particle will disappear and all valuable equipment will be replaced with more appropriate gear.",
+      class_change_07:
+        "You should also keep in mind that some classes may not suit the chosen race and that you will then need to change race as well: for example, Elves cannot be Pagans, and there are no Scouts among the resurrected Zems.",
+    },
+    "map.html": {
+      title: "Ark Guide: Map",
+      map_01: "Map of Novograd",
+      map_02: "Map of Novograd",
+      map_03: "Map of Nezebgrad",
+    },
+    "library.html": {
+      title: "Ark Guide: Library",
+      library_01: "Library",
+      library_02:
+        "Do not worry if you did not find the game information you were looking for in our small tips: you can get much more detailed knowledge on the official game website.",
+      library_03:
+        "To do that, go to the main page of the Allods Online website, then click the banner on the right:",
+      library_04:
+        "There you will find all the details about developing your character, the game's activities, and many other things!",
+    },
+    "dragon_form.html": {
+      title: "Ark Guide: Dragon Form",
+      dragon_form_01: "Equipment",
+      dragon_form_02: "Dragon Form and Set Equipment Pieces",
+      dragon_form_03:
+        'Dragon Form is an additional equipment set that can be obtained for certain currencies or through certain activities. Each Dragon Form item increases your Might and Stamina stats and also raises the overall level of your equipment. In addition to the ordinary pieces, there are special named <span class="accent-white-bold">Dragon Form equipment sets</span>: they not only improve your stats, but also grant special bonuses when a certain number of set pieces are equipped. Sets can be combined with one another, and a single character can assemble up to 3 sets of Dragon Form set items, between which you can switch freely.',
+      dragon_form_04:
+        "Various pieces of the basic Dragon Form equipment can be purchased from Erfar Krasnobay, obtained by defeating powerful opponents while clearing the Observatory on normal or high difficulty, or purchased for achievement marks from the quartermasters of the fortune soldiers. Higher-level dragon relics can be obtained in the current group adventure by defeating powerful enemies. They can also be purchased for a special currency that is earned through victories in 3v3 and 6v6 duels.",
+      dragon_form_05:
+        "Set pieces, in turn, can be obtained with some chance while completing Astral Islands and heroic adventures, by purchasing special packs from merchants, and by completing high-difficulty group adventures. In addition, players can change the affiliation of an equipment set, or turn a basic Dragon Form item into a Set item using special Seals, which can sometimes drop instead of a set piece.",
+      dragon_form_06:
+        'The game also includes a handbook for Dragon Relic sets, which can be opened using the corresponding button in the upper-left corner of the character window <span class="accent-white-bold">(F12)</span>. There you can find out which sets exist in the game, what makes them unique, and exactly where to obtain a specific set.',
+      dragon_form_07:
+        "The basic Dragon Form is replaced several times during the season, but Set items do not need to be changed or thrown away. It is enough to update their stats using Dragon Insignias, a special item for improving Dragon Form elements.",
+    },
+    "classes.html": {
+      title: "Ark Guide: Classes",
+      classes_page_01: "Classes",
+    },
+    "aspects.html": {
+      title: "Ark Guide: Aspects",
+      aspects_page_01: "General Information",
+      aspects_page_02:
+        'In "Allods Online", players have access to 11 different classes, each unique in its mechanics. Choosing a specific aspect for your further progression will help you find your place in any group.',
+      aspects_page_03:
+        "Aspects are activatable abilities that significantly strengthen a specific class role. Only one aspect can be active at a time.",
+      aspects_page_04: "Players can choose one of the following aspects:",
+      aspects_page_05:
+        '<span class="accent-white-bold">The attack aspect</span> increases damage dealt by up to 30%.',
+      aspects_page_06:
+        '<span class="accent-white-bold">The defense aspect</span> increases health by up to 30%, and generated threat by 4 to 12 times.',
+      aspects_page_07:
+        '<span class="accent-white-bold">The healing aspect</span> increases healing done by up to 30%.',
+      aspects_page_08:
+        '<span class="accent-white-bold">The support aspect</span> increases the duration of support effects by 50 to 200%.',
+      aspects_page_09:
+        "Many class abilities and rubies are additionally strengthened by the active aspect. For each class, such rubies and abilities are unique.",
+    },
+  };
+
+  function addEnglishTranslations(target, englishEntries) {
+    Object.entries(englishEntries).forEach(([key, value]) => {
+      if (value && typeof value === "object" && !Array.isArray(value)) {
+        target[key] = target[key] || {};
+        addEnglishTranslations(target[key], value);
+        return;
+      }
+
+      target[key] = target[key] || {};
+      target[key].en = value;
+    });
+  }
+
+  addEnglishTranslations(COMMON_TRANSLATIONS, EN_COMMON_TRANSLATIONS);
+  addEnglishTranslations(PAGE_TRANSLATIONS, EN_PAGE_TRANSLATIONS);
+
   function normalizeLanguage(value) {
     if (!value) {
       return null;
     }
 
     const lowerValue = String(value).toLowerCase();
-    if (lowerValue === "en") {
-      return "ru";
+    if (lowerValue === "ru") {
+      return "en";
     }
 
     if (SUPPORTED_LANGUAGES.includes(lowerValue)) {
@@ -787,8 +1031,8 @@
     }
 
     const shortValue = lowerValue.split("-")[0];
-    if (shortValue === "en") {
-      return "ru";
+    if (shortValue === "ru") {
+      return "en";
     }
 
     return SUPPORTED_LANGUAGES.includes(shortValue) ? shortValue : null;
@@ -823,7 +1067,7 @@
       normalizeLanguage(params.get("lang")) ||
       getStoredLanguage() ||
       normalizeLanguage(window.navigator.language) ||
-      "ru"
+      "en"
     );
   }
 
@@ -841,7 +1085,7 @@
 
   function syncCurrentUrl(language) {
     const url = new URL(window.location.href);
-    if (language === "ru") {
+    if (language === "en") {
       url.searchParams.delete("lang");
     } else {
       url.searchParams.set("lang", language);
@@ -870,7 +1114,7 @@
         return;
       }
 
-      if (language === "ru") {
+      if (language === "en") {
         url.searchParams.delete("lang");
       } else {
         url.searchParams.set("lang", language);
@@ -916,7 +1160,7 @@
   function updateToolbarLanguage(toolbar, language) {
     const label = toolbar.querySelector("[data-guide-language-label]");
     if (label) {
-      label.textContent = LANGUAGE_LABELS[language] || LANGUAGE_LABELS.ru;
+      label.textContent = LANGUAGE_LABELS[language] || LANGUAGE_LABELS.en;
     }
 
     toolbar.querySelectorAll(".guide-lang-btn").forEach((button) => {
@@ -946,7 +1190,7 @@
     }
 
     const applyLanguage = (language) => {
-      const resolvedLanguage = normalizeLanguage(language) || "ru";
+      const resolvedLanguage = normalizeLanguage(language) || "en";
 
       document.documentElement.lang = resolvedLanguage;
       document.body.classList.add("guide-page");
